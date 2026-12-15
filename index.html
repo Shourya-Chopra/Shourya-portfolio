@@ -1,0 +1,3055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shourya Chopra — B.Tech CS &amp; AI ’30</title>
+  <meta name="description" content="Personal portfolio of Shourya Chopra, 1st-year B.Tech Computer Science & AI undergraduate at Newton School of Technology, Rishihood University." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & RESET (Cool Off-White Swiss-Minimalist System)
+    ====================================================================== */
+    :root {
+      --bg-canvas: #F6F7F9;
+      --bg-surface: #FFFFFF;
+      --border-hairline: #E2E6EC;
+      --ink-primary: #111418;
+      --ink-body: #4B5563;
+      --ink-meta: #6B7280;
+      --accent-forest: #1B4D3E;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-full: 9999px;
+      --container-max: 64rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--accent-forest);
+      color: #FFFFFF;
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dt, dd {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      letter-spacing: -0.025em;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Accessible Forest Green Focus Ring */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-forest);
+      outline-offset: 2px;
+    }
+
+    /* Anchor Scroll Offset for Sticky Nav */
+    section[id],
+    footer[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    /* =====================================================================
+       2. LAYOUT CONTAINER & EDITORIAL SURFACES
+    ====================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+
+    .editorial-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      transition: border-color 150ms ease, transform 150ms ease, opacity 180ms ease;
+    }
+
+    .editorial-card:hover {
+      border-color: var(--accent-forest);
+    }
+
+    .editorial-card.is-highlighted {
+      border-color: var(--accent-forest);
+      box-shadow: inset 0 0 0 1px var(--accent-forest);
+    }
+
+    /* =====================================================================
+       3. STICKY HEADER & READING PROGRESS HAIRLINE
+    ====================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background-color: rgba(246, 247, 249, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .brand-link {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+      border-radius: var(--radius-sm);
+      transition: color 150ms ease;
+    }
+
+    .brand-link:hover {
+      color: var(--accent-forest);
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-meta);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--ink-body);
+      padding: 0.25rem 0;
+      border-radius: var(--radius-sm);
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-forest);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background-color: var(--accent-forest);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 150ms ease;
+    }
+
+    .nav-link.is-active {
+      color: var(--accent-forest);
+      font-weight: 500;
+    }
+
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 1rem;
+      background-color: var(--border-hairline);
+    }
+
+    .nav-ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      padding: 0.25rem 0;
+      border-radius: var(--radius-sm);
+      transition: color 150ms ease;
+    }
+
+    .nav-ext-link:hover {
+      color: var(--accent-forest);
+    }
+
+    .nav-ext-link svg {
+      color: var(--ink-meta);
+    }
+
+    .cmd-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--ink-meta);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .cmd-trigger-btn:hover {
+      border-color: var(--accent-forest);
+      color: var(--accent-forest);
+    }
+
+    .mobile-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-controls {
+        display: none;
+      }
+    }
+
+    .mobile-cmd-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.625rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-meta);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .mobile-cmd-btn:hover {
+      border-color: var(--accent-forest);
+      color: var(--accent-forest);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.625rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      transition: border-color 150ms ease;
+    }
+
+    .mobile-menu-btn:hover {
+      border-color: var(--accent-forest);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 2px;
+      background-color: transparent;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-forest);
+      transition: width 75ms ease-out;
+    }
+
+    .mobile-drawer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    .mobile-drawer-inner {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-nav-link {
+      display: block;
+      padding: 0.625rem 0.75rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-body);
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.is-active {
+      color: var(--accent-forest);
+      background-color: var(--bg-canvas);
+    }
+
+    .mobile-drawer-divider {
+      margin: 0.5rem 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .mobile-social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.625rem;
+      padding-top: 0.25rem;
+    }
+
+    .mobile-social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      padding: 0.625rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      transition: border-color 150ms ease;
+    }
+
+    .mobile-social-btn:hover {
+      border-color: var(--accent-forest);
+    }
+
+    /* =====================================================================
+       4. HERO SECTION & ASYMMETRIC SPLIT (~62% / ~38%)
+    ====================================================================== */
+    .hero-section {
+      padding-top: 3rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 640px) {
+      .hero-section {
+        padding-top: 5rem;
+        padding-bottom: 6rem;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+        gap: 3rem;
+      }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 1.5rem;
+    }
+
+    @keyframes subtlePulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.92);
+      }
+    }
+
+    .status-dot-live {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-forest);
+      flex-shrink: 0;
+      animation: subtlePulse 2.6s ease-in-out infinite;
+    }
+
+    .status-pill-text {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .hero-title {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.12;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--ink-body);
+      line-height: 1.65;
+      max-width: 42rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-subtitle {
+        font-size: 1.125rem;
+      }
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-forest);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-forest);
+      color: var(--accent-forest);
+    }
+
+    .btn-secondary svg {
+      color: var(--accent-forest);
+    }
+
+    /* Current Snapshot Spec Card */
+    .snapshot-card {
+      padding: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .snapshot-card {
+        padding: 1.5rem;
+      }
+    }
+
+    .snapshot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.875rem;
+      margin-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .snapshot-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .snapshot-badge {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--accent-forest);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .spec-list {
+      font-size: 0.875rem;
+    }
+
+    .spec-row {
+      padding: 0.75rem 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .spec-row-interactive {
+      padding: 0.375rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .spec-row-interactive:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-label {
+      color: var(--ink-meta);
+      flex-shrink: 0;
+    }
+
+    .spec-value {
+      font-weight: 500;
+      color: var(--ink-primary);
+      text-align: right;
+    }
+
+    .spec-clock {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent-forest);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-btn {
+      width: calc(100% + 1rem);
+      margin-left: -0.5rem;
+      margin-right: -0.5rem;
+      padding: 0.375rem 0.5rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      transition: background-color 150ms ease;
+    }
+
+    .spec-btn:hover {
+      background-color: var(--bg-canvas);
+    }
+
+    .spec-btn:hover .spec-label,
+    .spec-btn:hover .spec-value,
+    .spec-btn:hover .spec-arrow {
+      color: var(--accent-forest);
+    }
+
+    .spec-value-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      text-align: right;
+      transition: color 150ms ease;
+    }
+
+    .spec-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--ink-meta);
+      transition: color 150ms ease;
+    }
+
+    /* =====================================================================
+       5. SECTION SCAFFOLDING & REVEAL ANIMATION
+    ====================================================================== */
+    .page-section {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 640px) {
+      .page-section {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+      }
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-heading {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    @media (min-width: 640px) {
+      .section-heading-lg {
+        font-size: 1.875rem;
+      }
+    }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 320ms ease, transform 320ms ease;
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       6. SECTION 01 — ABOUT & DIRECTION
+    ====================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 2.5rem;
+      }
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      font-size: 1rem;
+      color: var(--ink-body);
+      line-height: 1.68;
+    }
+
+    /* =====================================================================
+       7. SECTION 02 — CURRENT FOCUS 2x2 BENTO GRID & FILTERS
+    ====================================================================== */
+    .section-header-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .section-header-flex {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-tablist {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .focus-filter-tab {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 0.375rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink-meta);
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .focus-filter-tab:hover {
+      border-color: var(--accent-forest);
+      color: var(--accent-forest);
+    }
+
+    .focus-filter-tab.is-selected {
+      border-color: var(--accent-forest);
+      background-color: var(--accent-forest);
+      color: #FFFFFF;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .bento-card {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .bento-card {
+        padding: 1.75rem;
+      }
+    }
+
+    .bento-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .icon-box {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-forest);
+    }
+
+    .tag-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .meta-pill {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--ink-meta);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .meta-pill-accent {
+      color: var(--accent-forest);
+    }
+
+    .card-crosshair {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--border-hairline);
+      padding-left: 0.25rem;
+      user-select: none;
+      transition: color 150ms ease;
+    }
+
+    .bento-card:hover .card-crosshair {
+      color: var(--accent-forest);
+    }
+
+    .bento-card-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 0.625rem;
+    }
+
+    .bento-card-body {
+      font-size: 0.9375rem;
+      color: var(--ink-body);
+      line-height: 1.65;
+    }
+
+    .bento-card-footer {
+      padding-top: 1.25rem;
+      margin-top: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .scope-toggle-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-meta);
+      transition: color 150ms ease;
+    }
+
+    .scope-toggle-btn:hover,
+    .scope-toggle-btn.is-active {
+      color: var(--accent-forest);
+    }
+
+    .scope-index {
+      font-size: 0.6875rem;
+      color: var(--ink-meta);
+    }
+
+    /* Smooth Accordion Drawer via CSS Grid */
+    .drawer-grid {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 200ms ease, opacity 180ms ease, margin-top 200ms ease;
+    }
+
+    .drawer-grid.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 1rem;
+    }
+
+    .drawer-inner {
+      overflow: hidden;
+    }
+
+    .scope-drawer-content {
+      padding-top: 0.875rem;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.8125rem;
+      color: var(--ink-body);
+      line-height: 1.6;
+    }
+
+    .scope-drawer-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-forest);
+      margin-bottom: 0.375rem;
+    }
+
+    /* =====================================================================
+       8. SECTION 03 — OFF THE SCREEN (3-Column Minimal Cards)
+    ====================================================================== */
+    .offscreen-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .offscreen-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .offscreen-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .offscreen-card {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .offscreen-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .icon-box-sm {
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-forest);
+    }
+
+    .offscreen-note-btn {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--ink-meta);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .offscreen-note-btn:hover,
+    .offscreen-note-btn.is-active {
+      border-color: var(--accent-forest);
+      color: var(--accent-forest);
+    }
+
+    .offscreen-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .offscreen-body {
+      font-size: 0.875rem;
+      color: var(--ink-body);
+      line-height: 1.65;
+    }
+
+    .offscreen-drawer-content {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.75rem;
+      color: var(--ink-body);
+      line-height: 1.6;
+    }
+
+    .offscreen-drawer-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-forest);
+      margin-bottom: 0.25rem;
+    }
+
+    /* =====================================================================
+       9. SECTION 04 / FOOTER — CONTACT & QUICK NOTE COMPOSER
+    ====================================================================== */
+    .footer-section {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    @media (min-width: 640px) {
+      .footer-section {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+      }
+    }
+
+    .contact-card {
+      padding: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .contact-card {
+        padding: 2.5rem;
+      }
+    }
+
+    .contact-main-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .contact-main-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .contact-copy-col {
+      max-width: 36rem;
+    }
+
+    .contact-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 1rem;
+    }
+
+    .contact-status-dot {
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-forest);
+      animation: subtlePulse 2.6s ease-in-out infinite;
+    }
+
+    .contact-status-text {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--ink-meta);
+    }
+
+    .contact-heading {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .contact-heading {
+        font-size: 1.875rem;
+      }
+    }
+
+    .contact-subtext {
+      font-size: 1rem;
+      color: var(--ink-body);
+      line-height: 1.65;
+    }
+
+    .contact-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    @media (min-width: 1024px) {
+      .contact-actions-col {
+        width: auto;
+      }
+    }
+
+    .email-box {
+      padding: 0.875rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .email-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .email-text {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-primary);
+      user-select: all;
+      word-break: break-all;
+    }
+
+    .email-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn-email-send {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.875rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: background-color 150ms ease;
+    }
+
+    .btn-email-send:hover {
+      background-color: var(--accent-forest);
+    }
+
+    .btn-email-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      padding: 0.5rem 0.875rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.75rem;
+      font-weight: 500;
+      min-width: 6.5rem;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-email-copy:hover,
+    .btn-email-copy.is-copied {
+      border-color: var(--accent-forest);
+      color: var(--accent-forest);
+    }
+
+    .contact-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.25rem;
+      font-size: 0.875rem;
+    }
+
+    .social-links-pair {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .composer-toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent-forest);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .composer-toggle-btn:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Quick Note Composer Drawer */
+    .composer-inner {
+      padding-top: 1.5rem;
+      margin-top: 0.5rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .composer-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .composer-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .composer-title {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-forest);
+      display: block;
+    }
+
+    .composer-desc {
+      font-size: 0.75rem;
+      color: var(--ink-meta);
+      margin-top: 0.125rem;
+    }
+
+    .composer-location {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--ink-meta);
+    }
+
+    .topic-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .note-topic-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .note-topic-pill:hover {
+      border-color: var(--accent-forest);
+      color: var(--accent-forest);
+    }
+
+    .note-topic-pill.is-selected {
+      border-color: var(--accent-forest);
+      background-color: var(--accent-forest);
+      color: #FFFFFF;
+    }
+
+    .composer-textarea-wrap {
+      margin-bottom: 1rem;
+    }
+
+    .composer-textarea {
+      width: 100%;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      padding: 0.625rem 0.875rem;
+      font-size: 0.875rem;
+      color: var(--ink-primary);
+      resize: vertical;
+      transition: border-color 150ms ease;
+    }
+
+    .composer-textarea::placeholder {
+      color: var(--ink-meta);
+    }
+
+    .composer-textarea:focus {
+      outline: none;
+      border-color: var(--accent-forest);
+    }
+
+    .composer-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .composer-btn-pair {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .btn-mail-launch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: background-color 150ms ease;
+    }
+
+    .btn-mail-launch:hover {
+      background-color: var(--accent-forest);
+    }
+
+    .btn-copy-note {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-copy-note:hover {
+      border-color: var(--accent-forest);
+      color: var(--accent-forest);
+    }
+
+    .composer-to-hint {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--ink-meta);
+    }
+
+    /* Bottom Colophon */
+    .colophon {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--ink-meta);
+    }
+
+    @media (min-width: 640px) {
+      .colophon {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .colophon-mono {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+    }
+
+    /* =====================================================================
+       10. COMMAND PALETTE MODAL & TOAST NOTIFICATION
+    ====================================================================== */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(17, 20, 24, 0.32);
+      padding: 5rem 1rem 1rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .cmd-backdrop {
+        padding-top: 7rem;
+      }
+    }
+
+    .cmd-dialog {
+      width: 100%;
+      max-width: 32rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .cmd-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .cmd-search-bar svg {
+      color: var(--ink-meta);
+    }
+
+    .cmd-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 0.875rem;
+      color: var(--ink-primary);
+    }
+
+    .cmd-input::placeholder {
+      color: var(--ink-meta);
+    }
+
+    .cmd-input:focus {
+      outline: none;
+    }
+
+    .cmd-esc-btn {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--ink-meta);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-sm);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .cmd-esc-btn:hover {
+      border-color: var(--accent-forest);
+      color: var(--accent-forest);
+    }
+
+    .cmd-results {
+      max-height: 18rem;
+      overflow-y: auto;
+    }
+
+    .cmd-result-item {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .cmd-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .cmd-option-btn {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      text-align: left;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      transition: background-color 100ms ease, color 100ms ease;
+    }
+
+    .cmd-option-btn:hover,
+    .cmd-option-btn.is-active {
+      background-color: var(--bg-canvas);
+      color: var(--accent-forest);
+    }
+
+    .cmd-option-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cmd-option-tag {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      font-weight: 500;
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink-meta);
+      flex-shrink: 0;
+    }
+
+    .cmd-empty {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-meta);
+    }
+
+    .cmd-footer {
+      padding: 0.625rem 1rem;
+      background-color: var(--bg-canvas);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--ink-meta);
+    }
+
+    /* Toast Notification */
+    .status-toast {
+      pointer-events: none;
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(0.5rem);
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .status-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .status-toast-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.875rem;
+      border-radius: var(--radius-md);
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .status-toast-dot {
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: var(--radius-full);
+      background-color: #FFFFFF;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .status-dot-live,
+      .contact-status-dot {
+        animation: none;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .drawer-grid,
+      .editorial-card,
+      .nav-link::after,
+      .status-toast {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR (Sticky, Minimal, Hairline Bottom Border + Progress)
+  ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      
+      <!-- Brand Identity -->
+      <div class="brand-group">
+        <a href="#" class="brand-link">Shourya Chopra</a>
+        <span class="brand-tag">CSAI ’30</span>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="desktop-nav">
+        <a href="#about" data-nav-target="about" class="nav-link">About</a>
+        <a href="#focus" data-nav-target="focus" class="nav-link">Focus</a>
+        <a href="#beyond-code" data-nav-target="beyond-code" class="nav-link">Beyond Code</a>
+        <a href="#contact" data-nav-target="contact" class="nav-link">Contact</a>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <a href="https://github.com/Shourya-Chopra"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="nav-ext-link">
+          <span>GitHub</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <a href="https://www.linkedin.com/in/shourya-chopra-9a3b7a434/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="nav-ext-link">
+          <span>LinkedIn</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <button id="open-cmd-btn"
+                type="button"
+                aria-label="Open quick command menu"
+                title="Quick navigation & actions (⌘K or /)"
+                class="cmd-trigger-btn">
+          <span>⌘K</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Controls: Command Trigger + Menu Toggle -->
+      <div class="mobile-controls">
+        <button id="open-cmd-btn-mobile"
+                type="button"
+                aria-label="Open quick command menu"
+                class="mobile-cmd-btn">
+          ⌘K
+        </button>
+
+        <button id="mobile-menu-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Toggle navigation menu"
+                class="mobile-menu-btn">
+          <svg id="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+          <svg id="icon-close" class="is-hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2px Forest Green Reading Progress Hairline -->
+    <div aria-hidden="true" class="progress-track">
+      <div id="scroll-progress-bar" class="progress-fill"></div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="mobile-drawer is-hidden">
+      <nav aria-label="Mobile Navigation" class="container mobile-drawer-inner">
+        <a href="#about" data-nav-target="about" class="mobile-nav-link">About</a>
+        <a href="#focus" data-nav-target="focus" class="mobile-nav-link">Focus</a>
+        <a href="#beyond-code" data-nav-target="beyond-code" class="mobile-nav-link">Beyond Code</a>
+        <a href="#contact" data-nav-target="contact" class="mobile-nav-link">Contact</a>
+        <div class="mobile-drawer-divider"></div>
+        <div class="mobile-social-grid">
+          <a href="https://github.com/Shourya-Chopra"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="mobile-social-btn">
+            <span>GitHub</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7M7 7h10v10"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/shourya-chopra-9a3b7a434/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="mobile-social-btn">
+            <span>LinkedIn</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7M7 7h10v10"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =====================================================================
+         HERO SECTION (Asymmetric 2-Column Split: ~62% Left, ~38% Right)
+    ====================================================================== -->
+    <section class="hero-section">
+      <div class="hero-grid">
+
+        <!-- Left Column (~62%) -->
+        <div>
+          <!-- Status Pill with Subtle Breathing Forest Green Dot -->
+          <div class="status-pill">
+            <span class="status-dot-live" aria-hidden="true"></span>
+            <span class="status-pill-text">Open to Summer Internships &amp; Early Ventures</span>
+          </div>
+
+          <h1 class="hero-title">Shourya Chopra</h1>
+
+          <p class="hero-subtitle">
+            1st-year B.Tech CS &amp; AI student at Newton School of Technology, Rishihood University. Writing Python and C++, studying how markets work, and looking for real problems to build on.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="hero-cta-row">
+            <a href="https://github.com/Shourya-Chopra"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>GitHub Profile</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/shourya-chopra-9a3b7a434/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column (~38%): Interactive "Current Snapshot" Spec Card -->
+        <aside aria-label="Current Snapshot" class="editorial-card snapshot-card">
+          <div class="snapshot-header">
+            <h2 class="snapshot-title">Current Snapshot</h2>
+            <span class="snapshot-badge">YEAR 01 // CSAI</span>
+          </div>
+
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt class="spec-label">Program</dt>
+              <dd class="spec-value">B.Tech in Computer Science &amp; AI</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-label">University</dt>
+              <dd class="spec-value">NST × Rishihood University</dd>
+            </div>
+            <div class="spec-row">
+              <dt class="spec-label">Campus Time · IST</dt>
+              <dd id="campus-ist-clock" class="spec-clock">--:--:-- IST</dd>
+            </div>
+            <!-- Interactive Spec Rows -> Jump & Filter Focus Section -->
+            <div class="spec-row-interactive">
+              <button type="button"
+                      data-spec-filter="systems"
+                      data-spec-card="card-systems"
+                      class="spec-btn">
+                <span class="spec-label">Core Languages</span>
+                <span class="spec-value-wrap">
+                  <span>Python, C++</span>
+                  <span class="spec-arrow" aria-hidden="true">↗</span>
+                </span>
+              </button>
+            </div>
+            <div class="spec-row-interactive">
+              <button type="button"
+                      data-spec-filter="finance"
+                      data-spec-card="card-finance"
+                      class="spec-btn">
+                <span class="spec-label">Campus Club</span>
+                <span class="spec-value-wrap">
+                  <span>Member, Finanza Club</span>
+                  <span class="spec-arrow" aria-hidden="true">↗</span>
+                </span>
+              </button>
+            </div>
+            <div class="spec-row-interactive">
+              <button type="button"
+                      data-spec-filter="all"
+                      data-spec-card="card-python"
+                      class="spec-btn">
+                <span class="spec-label">Focus Areas</span>
+                <span class="spec-value-wrap">
+                  <span>Systems, Applied AI, Investing</span>
+                  <span class="spec-arrow" aria-hidden="true">↗</span>
+                </span>
+              </button>
+            </div>
+          </dl>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 01 — ABOUT & DIRECTION ("Where I Am Right Now")
+    ====================================================================== -->
+    <section id="about" class="page-section reveal-section">
+      <div class="about-grid">
+        
+        <div>
+          <span class="section-eyebrow">01 // Direction</span>
+          <h2 class="section-heading">Where I Am Right Now</h2>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            As a freshman studying Computer Science and AI, I am focused on building strong fundamentals—daily problem-solving in C++, scripting and data exploration in Python, and learning computer science from first principles rather than rushing to slap buzzwords on a resume.
+          </p>
+          <p>
+            Alongside coursework, I have a strong pull toward finance and entrepreneurship. As an active member of Finanza—Rishihood University’s finance club—I spend time studying public markets and core investing principles, and I am looking for opportunities to work alongside founders, researchers, or engineering teams where I can contribute and learn fast.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 02 — CURRENT FOCUS & UPCOMING VENTURES (2x2 Bento Grid)
+    ====================================================================== -->
+    <section id="focus" class="page-section reveal-section">
+      <div class="section-header-flex">
+        <div>
+          <span class="section-eyebrow">02 // Current Work</span>
+          <h2 class="section-heading section-heading-lg">What I’m Building &amp; Exploring</h2>
+        </div>
+
+        <!-- Minimalist Monospace Filter Tabs -->
+        <div role="tablist" aria-label="Filter current focus areas" class="filter-tablist">
+          <button type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-filter="all"
+                  class="focus-filter-tab is-selected">
+            ALL [04]
+          </button>
+          <button type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="systems"
+                  class="focus-filter-tab">
+            SYSTEMS &amp; C++
+          </button>
+          <button type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="python"
+                  class="focus-filter-tab">
+            PYTHON &amp; AI
+          </button>
+          <button type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="finance"
+                  class="focus-filter-tab">
+            FINANCE
+          </button>
+          <button type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="opportunities"
+                  class="focus-filter-tab">
+            OPPORTUNITIES
+          </button>
+        </div>
+      </div>
+
+      <!-- 2x2 Editorial Bento Grid -->
+      <div id="focus-bento-grid" class="bento-grid">
+
+        <!-- Card 1: Algorithmic & Systems Foundations -->
+        <article id="card-systems" data-category="systems" class="focus-bento-card editorial-card bento-card">
+          <div>
+            <div class="bento-card-top">
+              <div class="icon-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div class="tag-cluster">
+                <span class="meta-pill">C++</span>
+                <span class="meta-pill">DSA</span>
+                <span class="card-crosshair" aria-hidden="true">+</span>
+              </div>
+            </div>
+            <h3 class="bento-card-title">Algorithmic &amp; Systems Foundations</h3>
+            <p class="bento-card-body">
+              Practicing data structures, memory-aware programming, and competitive problem-solving to build clean, efficient logic.
+            </p>
+          </div>
+
+          <div class="bento-card-footer">
+            <button type="button"
+                    aria-expanded="false"
+                    aria-controls="drawer-systems"
+                    class="scope-toggle-btn">
+              <span class="toggle-label">Inspect Scope +</span>
+              <span class="scope-index">01 / C++</span>
+            </button>
+
+            <div id="drawer-systems" class="drawer-grid">
+              <div class="drawer-inner">
+                <div class="scope-drawer-content">
+                  <p class="scope-drawer-eyebrow">Current Study Scope</p>
+                  <p>
+                    Core topics include arrays, recursion, pointers &amp; memory layout, sorting/searching, and time/space complexity analysis via regular problem sets.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Python & Applied AI -->
+        <article id="card-python" data-category="python" class="focus-bento-card editorial-card bento-card">
+          <div>
+            <div class="bento-card-top">
+              <div class="icon-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                  <line x1="20" y1="9" x2="23" y2="9"></line>
+                  <line x1="20" y1="14" x2="23" y2="14"></line>
+                  <line x1="1" y1="9" x2="4" y2="9"></line>
+                  <line x1="1" y1="14" x2="4" y2="14"></line>
+                </svg>
+              </div>
+              <div class="tag-cluster">
+                <span class="meta-pill">PYTHON</span>
+                <span class="meta-pill">DATA</span>
+                <span class="card-crosshair" aria-hidden="true">+</span>
+              </div>
+            </div>
+            <h3 class="bento-card-title">Python &amp; Applied AI</h3>
+            <p class="bento-card-body">
+              Learning Python for automation, data analysis, and foundational machine learning workflows as part of the CSAI curriculum.
+            </p>
+          </div>
+
+          <div class="bento-card-footer">
+            <button type="button"
+                    aria-expanded="false"
+                    aria-controls="drawer-python"
+                    class="scope-toggle-btn">
+              <span class="toggle-label">Inspect Scope +</span>
+              <span class="scope-index">02 / CSAI</span>
+            </button>
+
+            <div id="drawer-python" class="drawer-grid">
+              <div class="drawer-inner">
+                <div class="scope-drawer-content">
+                  <p class="scope-drawer-eyebrow">Current Study Scope</p>
+                  <p>
+                    Core topics include clean scripting, tabular data exploration with NumPy/Pandas, linear algebra &amp; probability fundamentals, and introductory ML workflows.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Finance & Investing -->
+        <article id="card-finance" data-category="finance" class="focus-bento-card editorial-card bento-card">
+          <div>
+            <div class="bento-card-top">
+              <div class="icon-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                  <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+              </div>
+              <div class="tag-cluster">
+                <span class="meta-pill">FINANZA</span>
+                <span class="meta-pill">MARKETS</span>
+                <span class="card-crosshair" aria-hidden="true">+</span>
+              </div>
+            </div>
+            <h3 class="bento-card-title">Finance &amp; Investing</h3>
+            <p class="bento-card-body">
+              Active member of the Finanza club at Rishihood University—analyzing market fundamentals, financial literacy initiatives, and how software intersects with investing.
+            </p>
+          </div>
+
+          <div class="bento-card-footer">
+            <button type="button"
+                    aria-expanded="false"
+                    aria-controls="drawer-finance"
+                    class="scope-toggle-btn">
+              <span class="toggle-label">Inspect Scope +</span>
+              <span class="scope-index">03 / FINANZA</span>
+            </button>
+
+            <div id="drawer-finance" class="drawer-grid">
+              <div class="drawer-inner">
+                <div class="scope-drawer-content">
+                  <p class="scope-drawer-eyebrow">Current Study Scope</p>
+                  <p>
+                    Active participation in Finanza club discussions at Rishihood University, reading financial statements, business model breakdowns, and quantitative market tools.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Next Ventures & Open Opportunities -->
+        <article id="card-opportunities" data-category="opportunities" class="focus-bento-card editorial-card bento-card">
+          <div>
+            <div class="bento-card-top">
+              <div class="icon-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+              </div>
+              <div class="tag-cluster">
+                <span class="meta-pill meta-pill-accent">SEEKING ROLES</span>
+                <span class="card-crosshair" aria-hidden="true">+</span>
+              </div>
+            </div>
+            <h3 class="bento-card-title">Next Ventures &amp; Open Opportunities</h3>
+            <p class="bento-card-body">
+              Actively looking for 1st-year internships, open-source projects, fintech research, or campus startup builds where hard work and curiosity matter more than a long resume.
+            </p>
+          </div>
+
+          <div class="bento-card-footer">
+            <button type="button"
+                    aria-expanded="false"
+                    aria-controls="drawer-opportunities"
+                    class="scope-toggle-btn">
+              <span class="toggle-label">Inspect Scope +</span>
+              <span class="scope-index">04 / OPEN</span>
+            </button>
+
+            <div id="drawer-opportunities" class="drawer-grid">
+              <div class="drawer-inner">
+                <div class="scope-drawer-content">
+                  <p class="scope-drawer-eyebrow">Open Availability</p>
+                  <p>
+                    Open to Summer/Winter internships, research assistantships, open-source contributions, and early-stage campus or founder-led builds.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 03 — OFF THE SCREEN (3-Column Minimal Interactive Cards)
+    ====================================================================== -->
+    <section id="beyond-code" class="page-section reveal-section">
+      <div class="offscreen-header">
+        <span class="section-eyebrow">03 // Beyond Code</span>
+        <h2 class="section-heading section-heading-lg">Off the Screen</h2>
+      </div>
+
+      <div class="offscreen-grid">
+        
+        <!-- Card 1: Violin -->
+        <article class="editorial-card offscreen-card">
+          <div>
+            <div class="offscreen-card-top">
+              <div class="icon-box-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </div>
+              <button type="button"
+                      aria-expanded="false"
+                      aria-controls="note-violin"
+                      class="offscreen-note-btn">
+                Note +
+              </button>
+            </div>
+            <h3 class="offscreen-title">Violin</h3>
+            <p class="offscreen-body">
+              Practicing discipline, ear training, and consistency away from a keyboard.
+            </p>
+          </div>
+
+          <div id="note-violin" class="drawer-grid">
+            <div class="drawer-inner">
+              <div class="offscreen-drawer-content">
+                <span class="offscreen-drawer-label">Currently</span>
+                Working on scale accuracy, bow control, and ear training.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Football -->
+        <article class="editorial-card offscreen-card">
+          <div>
+            <div class="offscreen-card-top">
+              <div class="icon-box-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="12 7 16.5 10.3 14.8 15.5 9.2 15.5 7.5 10.3"></polygon>
+                  <line x1="12" y1="2" x2="12" y2="7"></line>
+                  <line x1="21.5" y1="9" x2="16.5" y2="10.3"></line>
+                  <line x1="17.8" y1="20" x2="14.8" y2="15.5"></line>
+                  <line x1="6.2" y1="20" x2="9.2" y2="15.5"></line>
+                  <line x1="2.5" y1="9" x2="7.5" y2="10.3"></line>
+                </svg>
+              </div>
+              <button type="button"
+                      aria-expanded="false"
+                      aria-controls="note-football"
+                      class="offscreen-note-btn">
+                Note +
+              </button>
+            </div>
+            <h3 class="offscreen-title">Football</h3>
+            <p class="offscreen-body">
+              Playing regularly on campus—teamwork, spatial awareness, and endurance.
+            </p>
+          </div>
+
+          <div id="note-football" class="drawer-grid">
+            <div class="drawer-inner">
+              <div class="offscreen-drawer-content">
+                <span class="offscreen-drawer-label">Currently</span>
+                Regular evening matches on campus focusing on midfield positioning and stamina.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Investing & Financial Reading -->
+        <article class="editorial-card offscreen-card">
+          <div>
+            <div class="offscreen-card-top">
+              <div class="icon-box-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <button type="button"
+                      aria-expanded="false"
+                      aria-controls="note-investing"
+                      class="offscreen-note-btn">
+                Note +
+              </button>
+            </div>
+            <h3 class="offscreen-title">Investing &amp; Financial Reading</h3>
+            <p class="offscreen-body">
+              Studying balance sheets, market history, and long-term capital allocation.
+            </p>
+          </div>
+
+          <div id="note-investing" class="drawer-grid">
+            <div class="drawer-inner">
+              <div class="offscreen-drawer-content">
+                <span class="offscreen-drawer-label">Currently</span>
+                Reading annual reports, balance sheets, and market history.
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 04 / FOOTER — DIRECT CONTACT & QUICK-NOTE COMPOSER
+    ====================================================================== -->
+    <footer id="contact" class="footer-section reveal-section">
+      <div class="editorial-card contact-card">
+        <div class="contact-main-row">
+          
+          <!-- Left Copy -->
+          <div class="contact-copy-col">
+            <div class="contact-status-badge">
+              <span class="contact-status-dot" aria-hidden="true"></span>
+              <span class="contact-status-text">Open to Internships, Research &amp; Early-Stage Ventures</span>
+            </div>
+
+            <h2 class="contact-heading">Get in Touch</h2>
+
+            <p class="contact-subtext">
+              Currently in Year 1 at Rishihood University. If you're building something interesting in tech or finance, reach out.
+            </p>
+          </div>
+
+          <!-- Right Interactive Email & Profile Actions -->
+          <div class="contact-actions-col">
+            <div class="email-box">
+              <span id="email-address" class="email-text">shourya.c26340@nst.rishihood.edu.in</span>
+
+              <div class="email-btn-group">
+                <a href="mailto:shourya.c26340@nst.rishihood.edu.in" class="btn-email-send">
+                  Send Email
+                </a>
+
+                <button id="copy-email-btn" type="button" class="btn-email-copy">
+                  <svg id="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span id="copy-btn-text">Copy Email</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Direct Social Profile Row + Quick Note Toggle -->
+            <div class="contact-links-row">
+              <div class="social-links-pair">
+                <a href="https://github.com/Shourya-Chopra"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="nav-ext-link">
+                  <span>GitHub</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+
+                <a href="https://www.linkedin.com/in/shourya-chopra-9a3b7a434/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="nav-ext-link">
+                  <span>LinkedIn</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+              </div>
+
+              <button id="toggle-composer-btn"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="quick-note-drawer"
+                      class="composer-toggle-btn">
+                <span id="composer-toggle-label">Compose Quick Note +</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Collapsible Quick-Note Composer Drawer -->
+        <div id="quick-note-drawer" class="drawer-grid">
+          <div class="drawer-inner">
+            <div class="composer-inner">
+              <div class="composer-header">
+                <div>
+                  <span class="composer-title">Quick Note Composer</span>
+                  <p class="composer-desc">Select a topic and draft a short message to launch in your mail client or copy formatted.</p>
+                </div>
+                <span class="composer-location">Delhi NCR, India</span>
+              </div>
+
+              <!-- Topic Pills -->
+              <div role="radiogroup" aria-label="Note topic" class="topic-pills-row">
+                <button type="button" data-topic="Internship / Role" class="note-topic-pill is-selected">
+                  Internship / Role
+                </button>
+                <button type="button" data-topic="Project / Research" class="note-topic-pill">
+                  Project / Research
+                </button>
+                <button type="button" data-topic="Finanza / Finance" class="note-topic-pill">
+                  Finanza / Finance
+                </button>
+                <button type="button" data-topic="General Hello" class="note-topic-pill">
+                  General Hello
+                </button>
+              </div>
+
+              <!-- Message Input -->
+              <div class="composer-textarea-wrap">
+                <label for="quick-note-text" class="sr-only">Your message to Shourya Chopra</label>
+                <textarea id="quick-note-text"
+                          rows="3"
+                          placeholder="Hi Shourya, saw your portfolio and wanted to connect regarding..."
+                          class="composer-textarea"></textarea>
+              </div>
+
+              <!-- Composer Actions -->
+              <div class="composer-footer">
+                <div class="composer-btn-pair">
+                  <a id="open-mail-composed-btn"
+                     href="mailto:shourya.c26340@nst.rishihood.edu.in?subject=Internship%20%2F%20Role%20%E2%80%94%20Shourya%20Chopra"
+                     class="btn-mail-launch">
+                    <span>Open in Mail App</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17L17 7M7 7h10v10"/>
+                    </svg>
+                  </a>
+
+                  <button id="copy-formatted-note-btn" type="button" class="btn-copy-note">
+                    <span>Copy Formatted Note</span>
+                  </button>
+                </div>
+
+                <span class="composer-to-hint">To: shourya.c26340@nst.rishihood.edu.in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Bottom Colophon -->
+      <div class="colophon">
+        <p>© <span id="current-year"></span> Shourya Chopra. B.Tech CS &amp; AI ’30.</p>
+        <p class="colophon-mono">Newton School of Technology × Rishihood University · Delhi NCR</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =====================================================================
+       SWISS COMMAND PALETTE MODAL (⌘K / Ctrl+K / /)
+  ====================================================================== -->
+  <div id="command-palette-backdrop"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="cmd-palette-title"
+       class="cmd-backdrop is-hidden">
+    <div id="command-palette-dialog" class="cmd-dialog">
+      <div class="cmd-search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label for="cmd-search-input" id="cmd-palette-title" class="sr-only">Quick navigation and actions</label>
+        <input id="cmd-search-input"
+               type="text"
+               autocomplete="off"
+               placeholder="Jump to section, copy email, or open links..."
+               class="cmd-input" />
+        <button id="close-cmd-btn" type="button" class="cmd-esc-btn">ESC</button>
+      </div>
+
+      <ul id="cmd-results-list" role="listbox" class="cmd-results"></ul>
+
+      <div class="cmd-footer">
+        <span>↑↓ Navigate · ↵ Select</span>
+        <span>Shourya Chopra · CSAI ’30</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SUBTLE BOTTOM-RIGHT STATUS TOAST
+  ====================================================================== -->
+  <div id="status-toast"
+       role="status"
+       aria-live="polite"
+       class="status-toast">
+    <div class="status-toast-pill">
+      <span class="status-toast-dot" aria-hidden="true"></span>
+      <span id="status-toast-text">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INLINE VANILLA JAVASCRIPT (Zero External Dependencies)
+  ====================================================================== -->
+  <script>
+    (function () {
+      const EMAIL = 'shourya.c26340@nst.rishihood.edu.in';
+      const GITHUB_URL = 'https://github.com/Shourya-Chopra';
+      const LINKEDIN_URL = 'https://www.linkedin.com/in/shourya-chopra-9a3b7a434/';
+      const BIO_SUMMARY = 'Shourya Chopra — 1st-year B.Tech CS & AI undergraduate (Class of 2030) at Newton School of Technology, Rishihood University (Delhi NCR). Focused on Python, C++, systems fundamentals, and finance (Finanza Club).';
+
+      // 0. Toast Notification Helper
+      const toastEl = document.getElementById('status-toast');
+      const toastTextEl = document.getElementById('status-toast-text');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastTextEl) return;
+        toastTextEl.textContent = message;
+        toastEl.classList.add('is-visible');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 2200);
+      }
+
+      // Reusable Clipboard Helper with Fallback
+      function copyToClipboard(text, onSuccess) {
+        function fallback() {
+          const textArea = document.createElement('textarea');
+          textArea.value = text;
+          textArea.style.position = 'fixed';
+          textArea.style.left = '-9999px';
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          try {
+            document.execCommand('copy');
+            if (onSuccess) onSuccess();
+          } catch (err) {
+            // Silent fallback
+          }
+          document.body.removeChild(textArea);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text)
+            .then(function () {
+              if (onSuccess) onSuccess();
+            })
+            .catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      // 1. Current Year & Live Campus IST Clock (Asia/Kolkata)
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      const clockEl = document.getElementById('campus-ist-clock');
+      function updateISTClock() {
+        if (!clockEl) return;
+        try {
+          const formatted = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(new Date());
+          clockEl.textContent = formatted + ' IST';
+        } catch (e) {
+          clockEl.textContent = 'Delhi NCR · IST';
+        }
+      }
+      updateISTClock();
+      setInterval(updateISTClock, 1000);
+
+      // 2. Top Reading Progress Hairline & Scroll-Spy Navigation
+      const progressBar = document.getElementById('scroll-progress-bar');
+      function updateScrollProgress() {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(2) + '%';
+      }
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      const trackedSections = ['about', 'focus', 'beyond-code', 'contact'];
+      const navLinks = document.querySelectorAll('[data-nav-target]');
+
+      function setActiveNav(id) {
+        navLinks.forEach(function (link) {
+          const isMatch = link.getAttribute('data-nav-target') === id;
+          link.classList.toggle('is-active', isMatch);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const spyObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveNav(entry.target.id);
+            }
+          });
+        }, {
+          rootMargin: '-25% 0px -55% 0px',
+          threshold: 0.05
+        });
+
+        trackedSections.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) spyObserver.observe(el);
+        });
+
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.08
+        });
+
+        document.querySelectorAll('.reveal-section').forEach(function (section) {
+          revealObserver.observe(section);
+        });
+      } else {
+        document.querySelectorAll('.reveal-section').forEach(function (section) {
+          section.classList.add('is-visible');
+        });
+      }
+
+      // 3. Responsive Mobile Menu Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMenuState(isOpen) {
+        if (!menuBtn || !mobileMenu) return;
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        mobileMenu.classList.toggle('is-hidden', !isOpen);
+        if (iconOpen && iconClose) {
+          iconOpen.classList.toggle('is-hidden', isOpen);
+          iconClose.classList.toggle('is-hidden', !isOpen);
+        }
+      }
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          const currentlyOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+          setMenuState(!currentlyOpen);
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenuState(false);
+          });
+        });
+      }
+
+      // 4. Bento Grid Filter Tabs & Interactive Spec Rows
+      const filterTabs = document.querySelectorAll('.focus-filter-tab');
+      const bentoCards = document.querySelectorAll('.focus-bento-card');
+      const filterNames = {
+        all: 'All [04]',
+        systems: 'Systems & C++',
+        python: 'Python & AI',
+        finance: 'Finance',
+        opportunities: 'Opportunities'
+      };
+
+      function applyFocusFilter(filterKey, announceToast) {
+        filterTabs.forEach(function (tab) {
+          const isSelected = tab.getAttribute('data-filter') === filterKey;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.classList.toggle('is-selected', isSelected);
+        });
+
+        bentoCards.forEach(function (card) {
+          const cat = card.getAttribute('data-category');
+          const matches = filterKey === 'all' || cat === filterKey;
+          card.classList.toggle('is-hidden', !matches);
+        });
+
+        if (announceToast && filterNames[filterKey]) {
+          showToast('Filtered: ' + filterNames[filterKey]);
+        }
+      }
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const filterKey = tab.getAttribute('data-filter');
+          applyFocusFilter(filterKey, true);
+        });
+      });
+
+      const specButtons = document.querySelectorAll('[data-spec-filter]');
+      specButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filterKey = btn.getAttribute('data-spec-filter');
+          const targetCardId = btn.getAttribute('data-spec-card');
+          applyFocusFilter(filterKey, false);
+
+          const focusSection = document.getElementById('focus');
+          if (focusSection) {
+            focusSection.scrollIntoView({ behavior: 'smooth' });
+          }
+
+          bentoCards.forEach(function (c) {
+            c.classList.remove('is-highlighted');
+          });
+
+          const targetCard = document.getElementById(targetCardId);
+          if (targetCard) {
+            targetCard.classList.add('is-highlighted');
+            setTimeout(function () {
+              targetCard.classList.remove('is-highlighted');
+            }, 1800);
+          }
+        });
+      });
+
+      // 5. Bento Card "Inspect Scope +" & Off-the-Screen "Note +" Drawers
+      const scopeToggleBtns = document.querySelectorAll('.scope-toggle-btn');
+      scopeToggleBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const drawerId = btn.getAttribute('aria-controls');
+          const drawer = document.getElementById(drawerId);
+          const label = btn.querySelector('.toggle-label');
+          if (!drawer || !label) return;
+
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          const nextState = !isOpen;
+          btn.setAttribute('aria-expanded', String(nextState));
+          drawer.classList.toggle('is-open', nextState);
+          btn.classList.toggle('is-active', nextState);
+          label.textContent = nextState ? 'Close −' : 'Inspect Scope +';
+        });
+      });
+
+      const offscreenNoteBtns = document.querySelectorAll('.offscreen-note-btn');
+      offscreenNoteBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const drawerId = btn.getAttribute('aria-controls');
+          const drawer = document.getElementById(drawerId);
+          if (!drawer) return;
+
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          const nextState = !isOpen;
+          btn.setAttribute('aria-expanded', String(nextState));
+          drawer.classList.toggle('is-open', nextState);
+          btn.classList.toggle('is-active', nextState);
+          btn.textContent = nextState ? 'Close −' : 'Note +';
+        });
+      });
+
+      // 6. One-Click Copy Email & Quick-Note Composer
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyBtnText = document.getElementById('copy-btn-text');
+      let copyTimeout = null;
+
+      function triggerEmailCopy() {
+        copyToClipboard(EMAIL, function () {
+          if (copyBtn && copyBtnText) {
+            copyBtnText.textContent = 'Copied!';
+            copyBtn.classList.add('is-copied');
+            if (copyTimeout) clearTimeout(copyTimeout);
+            copyTimeout = setTimeout(function () {
+              copyBtnText.textContent = 'Copy Email';
+              copyBtn.classList.remove('is-copied');
+            }, 2000);
+          }
+          showToast('Email copied to clipboard');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', triggerEmailCopy);
+      }
+
+      const toggleComposerBtn = document.getElementById('toggle-composer-btn');
+      const composerToggleLabel = document.getElementById('composer-toggle-label');
+      const quickNoteDrawer = document.getElementById('quick-note-drawer');
+      const topicPills = document.querySelectorAll('.note-topic-pill');
+      const noteTextarea = document.getElementById('quick-note-text');
+      const openMailComposedBtn = document.getElementById('open-mail-composed-btn');
+      const copyFormattedNoteBtn = document.getElementById('copy-formatted-note-btn');
+
+      let selectedTopic = 'Internship / Role';
+
+      function updateMailtoHref() {
+        if (!openMailComposedBtn) return;
+        const subject = encodeURIComponent(selectedTopic + ' — Shourya Chopra');
+        const bodyText = noteTextarea && noteTextarea.value.trim()
+          ? noteTextarea.value.trim()
+          : 'Hi Shourya,\n\nI came across your portfolio and wanted to connect regarding ' + selectedTopic.toLowerCase() + '.';
+        const body = encodeURIComponent(bodyText);
+        openMailComposedBtn.href = 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body;
+      }
+
+      if (toggleComposerBtn && quickNoteDrawer && composerToggleLabel) {
+        toggleComposerBtn.addEventListener('click', function () {
+          const isOpen = toggleComposerBtn.getAttribute('aria-expanded') === 'true';
+          const nextState = !isOpen;
+          toggleComposerBtn.setAttribute('aria-expanded', String(nextState));
+          quickNoteDrawer.classList.toggle('is-open', nextState);
+          composerToggleLabel.textContent = nextState ? 'Close Composer −' : 'Compose Quick Note +';
+          if (nextState && noteTextarea) {
+            setTimeout(function () {
+              noteTextarea.focus();
+            }, 120);
+          }
+        });
+      }
+
+      topicPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          selectedTopic = pill.getAttribute('data-topic') || 'General Hello';
+          topicPills.forEach(function (p) {
+            p.classList.toggle('is-selected', p === pill);
+          });
+          updateMailtoHref();
+        });
+      });
+
+      if (noteTextarea) {
+        noteTextarea.addEventListener('input', updateMailtoHref);
+      }
+      updateMailtoHref();
+
+      if (copyFormattedNoteBtn) {
+        copyFormattedNoteBtn.addEventListener('click', function () {
+          const messageBody = noteTextarea && noteTextarea.value.trim()
+            ? noteTextarea.value.trim()
+            : '(Add your message here)';
+          const formatted = 'To: Shourya Chopra <' + EMAIL + '>\nTopic: ' + selectedTopic + '\n\n' + messageBody;
+          copyToClipboard(formatted, function () {
+            showToast('Formatted note & email copied');
+          });
+        });
+      }
+
+      // 7. Minimalist Swiss Command Palette (⌘K / Ctrl+K / /)
+      const cmdBackdrop = document.getElementById('command-palette-backdrop');
+      const cmdSearchInput = document.getElementById('cmd-search-input');
+      const cmdResultsList = document.getElementById('cmd-results-list');
+      const openCmdBtn = document.getElementById('open-cmd-btn');
+      const openCmdBtnMobile = document.getElementById('open-cmd-btn-mobile');
+      const closeCmdBtn = document.getElementById('close-cmd-btn');
+
+      const commands = [
+        {
+          id: 'nav-about',
+          label: 'Go to About — Where I Am Right Now',
+          tag: 'SECTION 01',
+          action: function () {
+            const el = document.getElementById('about');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }
+        },
+        {
+          id: 'nav-focus',
+          label: 'Go to Focus — What I’m Building & Exploring',
+          tag: 'SECTION 02',
+          action: function () {
+            const el = document.getElementById('focus');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }
+        },
+        {
+          id: 'nav-beyond',
+          label: 'Go to Beyond Code — Off the Screen',
+          tag: 'SECTION 03',
+          action: function () {
+            const el = document.getElementById('beyond-code');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }
+        },
+        {
+          id: 'nav-contact',
+          label: 'Go to Contact & Quick Note Composer',
+          tag: 'SECTION 04',
+          action: function () {
+            const el = document.getElementById('contact');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }
+        },
+        {
+          id: 'act-copy-email',
+          label: 'Copy University Email (shourya.c26340@nst.rishihood.edu.in)',
+          tag: 'CLIPBOARD',
+          action: function () {
+            triggerEmailCopy();
+          }
+        },
+        {
+          id: 'act-copy-bio',
+          label: 'Copy 2-Line Bio Summary',
+          tag: 'CLIPBOARD',
+          action: function () {
+            copyToClipboard(BIO_SUMMARY, function () {
+              showToast('Bio summary copied to clipboard');
+            });
+          }
+        },
+        {
+          id: 'ext-github',
+          label: 'Open GitHub Profile (Shourya-Chopra)',
+          tag: 'EXTERNAL ↗',
+          action: function () {
+            window.open(GITHUB_URL, '_blank', 'noopener,noreferrer');
+          }
+        },
+        {
+          id: 'ext-linkedin',
+          label: 'Open LinkedIn Profile',
+          tag: 'EXTERNAL ↗',
+          action: function () {
+            window.open(LINKEDIN_URL, '_blank', 'noopener,noreferrer');
+          }
+        }
+      ];
+
+      let filteredCommands = commands.slice();
+      let selectedCmdIndex = 0;
+
+      function renderCommandList() {
+        if (!cmdResultsList) return;
+        cmdResultsList.innerHTML = '';
+
+        if (filteredCommands.length === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.className = 'cmd-empty';
+          emptyLi.textContent = 'No matching commands.';
+          cmdResultsList.appendChild(emptyLi);
+          return;
+        }
+
+        filteredCommands.forEach(function (cmd, idx) {
+          const li = document.createElement('li');
+          li.className = 'cmd-result-item';
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', String(idx === selectedCmdIndex));
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cmd-option-btn' + (idx === selectedCmdIndex ? ' is-active' : '');
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'cmd-option-label';
+          labelSpan.textContent = cmd.label;
+
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'cmd-option-tag';
+          tagSpan.textContent = cmd.tag;
+
+          btn.appendChild(labelSpan);
+          btn.appendChild(tagSpan);
+
+          btn.addEventListener('mouseenter', function () {
+            selectedCmdIndex = idx;
+            renderCommandList();
+          });
+
+          btn.addEventListener('click', function () {
+            closeCommandPalette();
+            cmd.action();
+          });
+
+          li.appendChild(btn);
+          cmdResultsList.appendChild(li);
+        });
+      }
+
+      function openCommandPalette() {
+        if (!cmdBackdrop) return;
+        cmdBackdrop.classList.remove('is-hidden');
+        if (cmdSearchInput) {
+          cmdSearchInput.value = '';
+          filteredCommands = commands.slice();
+          selectedCmdIndex = 0;
+          renderCommandList();
+          setTimeout(function () {
+            cmdSearchInput.focus();
+          }, 20);
+        }
+      }
+
+      function closeCommandPalette() {
+        if (!cmdBackdrop) return;
+        cmdBackdrop.classList.add('is-hidden');
+      }
+
+      if (openCmdBtn) openCmdBtn.addEventListener('click', openCommandPalette);
+      if (openCmdBtnMobile) openCmdBtnMobile.addEventListener('click', openCommandPalette);
+      if (closeCmdBtn) closeCmdBtn.addEventListener('click', closeCommandPalette);
+
+      if (cmdBackdrop) {
+        cmdBackdrop.addEventListener('click', function (e) {
+          if (e.target === cmdBackdrop) {
+            closeCommandPalette();
+          }
+        });
+      }
+
+      if (cmdSearchInput) {
+        cmdSearchInput.addEventListener('input', function () {
+          const q = cmdSearchInput.value.trim().toLowerCase();
+          filteredCommands = commands.filter(function (cmd) {
+            return cmd.label.toLowerCase().includes(q) || cmd.tag.toLowerCase().includes(q);
+          });
+          selectedCmdIndex = 0;
+          renderCommandList();
+        });
+
+        cmdSearchInput.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (filteredCommands.length > 0) {
+              selectedCmdIndex = (selectedCmdIndex + 1) % filteredCommands.length;
+              renderCommandList();
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (filteredCommands.length > 0) {
+              selectedCmdIndex = (selectedCmdIndex - 1 + filteredCommands.length) % filteredCommands.length;
+              renderCommandList();
+            }
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (filteredCommands[selectedCmdIndex]) {
+              const chosen = filteredCommands[selectedCmdIndex];
+              closeCommandPalette();
+              chosen.action();
+            }
+          }
+        });
+      }
+
+      // Global Keyboard Shortcuts (Cmd+K, Ctrl+K, /, Escape)
+      document.addEventListener('keydown', function (event) {
+        const isPaletteOpen = cmdBackdrop && !cmdBackdrop.classList.contains('is-hidden');
+        const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+        const isTyping = activeTag === 'input' || activeTag === 'textarea';
+
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          if (isPaletteOpen) {
+            closeCommandPalette();
+          } else {
+            openCommandPalette();
+          }
+          return;
+        }
+
+        if (event.key === '/' && !isTyping && !isPaletteOpen) {
+          event.preventDefault();
+          openCommandPalette();
+          return;
+        }
+
+        if (event.key === 'Escape') {
+          if (isPaletteOpen) {
+            closeCommandPalette();
+            return;
+          }
+          if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') {
+            setMenuState(false);
+            menuBtn.focus();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
